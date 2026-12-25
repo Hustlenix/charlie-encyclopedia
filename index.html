@@ -85,6 +85,17 @@ dialog::backdrop{background:rgba(40,22,12,.78)}
 .lb-title{font-weight:700;text-align:center}
 .lb-time{color:var(--muted);text-align:center;font-size:.9rem}
 .lb-nav{display:flex;gap:.5rem}
+.stage3d{position:relative;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#fff6e8 0%,#f3e4cb 55%,#e9d3ae 100%);box-shadow:var(--shadow);min-height:340px}
+.stage3d canvas{display:block;width:100%;height:440px;touch-action:none;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.stage3d-fallback{display:none;padding:3rem 1.5rem;text-align:center;color:var(--muted);font-family:system-ui,sans-serif}
+.stage3d-hint{position:absolute;left:1rem;bottom:.8rem;background:rgba(255,250,240,.88);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-family:system-ui,sans-serif;font-size:.88rem;color:var(--muted);pointer-events:none}
+.controls3d{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem;font-family:system-ui,sans-serif}
+.controls3d .group-label{font-weight:700;margin-right:.2rem}
+.controls3d button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:.55rem 1rem;font-size:.95rem;cursor:pointer}
+.controls3d button:hover{background:var(--cream)}
+.controls3d button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.controls3d .sep{width:1px;height:1.6rem;background:var(--line);margin:0 .3rem}
 footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;color:var(--muted);font-family:system-ui,sans-serif}
 @media (max-width:640px){
   .hero{padding-top:2.1rem}
@@ -92,6 +103,8 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;color:var(--muted)
   .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
   .thumb img{height:160px}
   .toolbar{top:53px}
+  .stage3d canvas{height:340px}
+  .stage3d{min-height:300px}
 }
 </style>
 </head>
@@ -99,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;color:var(--muted)
 <a class="skip" href="#all-photos">Skip to all photos</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="#top">The <span>Charlie</span> Encyclopedia</a>
-<nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#appearance">Appearance</a><a href="#videos">Videos</a><a href="#all-photos">All photos</a></nav>
+<nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#appearance">Appearance</a><a href="#charlie-3d">Charlie in 3D</a><a href="#videos">Videos</a><a href="#all-photos">All photos</a></nav>
 </div></header>
 
 <main id="top" class="wrap">
@@ -107,7 +120,7 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;color:var(--muted)
 <p class="eyebrow">One dog. Every photo. Nothing left out.</p>
 <h1>The <em>Charlie</em><br>Encyclopedia</h1>
 <p class="lede">This is Charlie, a husky with a thick white and warm brown coat, photographed at home. Every photo and video on this page is included, all of them, in the big gallery below.</p>
-<div class="counts"><span><b>210</b> photos</span><span><b>3</b> videos</span><span><b>213</b> files in total</span><span>0 left out</span></div>
+<div class="counts"><span><b>210</b> photos</span><span><b>3</b> videos</span><span><b>1</b> Charlie in 3D</span><span><b>213</b> files in total</span><span>0 left out</span></div>
 <div class="hero-stage" id="hero-stage" aria-label="Three featured photos of Charlie">
 <img class="hero-slide active" src="assets/photos/WhatsApp%20Image%202026-12-23%20at%201.35.29%20PM.jpeg" alt="Charlie at home, photo 1 of 3">
 <img class="hero-slide" src="assets/photos/WhatsApp%20Image%202026-12-23%20at%201.34.31%20PM.jpeg" alt="Charlie at home, photo 2 of 3">
@@ -140,6 +153,25 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;color:var(--muted)
 <figure><img loading="lazy" src="assets/photos/WhatsApp%20Image%202026-12-23%20at%201.34.31%20PM.jpeg" alt="Charlie in profile wearing a pink collar, tongue out"><figcaption><strong>The profile.</strong> White coat, brown cap of fur, pink collar, tongue out and eyes blissfully shut.</figcaption></figure>
 <figure><img loading="lazy" src="assets/photos/WhatsApp%20Image%202026-12-23%20at%201.33.57%20PM.jpeg" alt="Charlie asleep curled up on the floor with his head on his paws"><figcaption><strong>The nap.</strong> Curled tight against a red wall, head resting on his front paws.</figcaption></figure>
 </div>
+</section>
+
+<section id="charlie-3d">
+<h2>Charlie <em>in 3D</em></h2>
+<p class="section-lede">A little 3D Charlie, built in code from his photos. Same white and warm brown coat, pointed ears, blue eyes, pink collar and curled husky tail, standing on his red sofa. Drag him around to see him from every side, and try his poses below.</p>
+<div class="stage3d" id="stage3d">
+<div class="stage3d-fallback" id="stage3d-fallback">This browser could not start the 3D view. Charlie's real photos and videos are still right below.</div>
+<div class="stage3d-hint">Drag to spin Charlie</div>
+</div>
+<div class="controls3d" role="group" aria-label="3D Charlie controls">
+<span class="group-label" id="pose-label">Pose</span>
+<button type="button" data-pose="stand" aria-pressed="true">Stand</button>
+<button type="button" data-pose="grin" aria-pressed="false">Grin</button>
+<button type="button" data-pose="nap" aria-pressed="false">Nap</button>
+<span class="sep" aria-hidden="true"></span>
+<button type="button" id="spin-toggle" aria-pressed="true">Slow spin</button>
+<button type="button" id="wag-toggle" aria-pressed="true">Wag tail</button>
+</div>
+<p class="showing" id="pose-status" aria-live="polite" style="margin-top:.6rem">Charlie is standing on the sofa, tail up and ready.</p>
 </section>
 
 <section id="videos">
@@ -482,6 +514,371 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'ArrowLeft') openAt((currentIdx - 1 + thumbs.length) % thumbs.length);
   if(e.key === 'ArrowRight') openAt((currentIdx + 1) % thumbs.length);
 });
+})();
+</script>
+<script type="module">
+(function(){
+  var stage = document.getElementById('stage3d');
+  var fallback = document.getElementById('stage3d-fallback');
+  var hint = stage.querySelector('.stage3d-hint');
+  var statusEl = document.getElementById('pose-status');
+  var spinBtn = document.getElementById('spin-toggle');
+  var wagBtn = document.getElementById('wag-toggle');
+  var poseBtns = Array.prototype.slice.call(document.querySelectorAll('[data-pose]'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var POSES = {
+    stand: { hipsPitch:0, hipsY:1.02, dogY:0.12, headPitch:0, headY:0.28, neckX:2.12, frontLeg:0, hindLeg:0, tailSpeed:1, eyeOpen:1, tongue:1,
+             text:'Charlie is standing on the sofa, tail up and ready.' },
+    grin:  { hipsPitch:0, hipsY:1.02, dogY:0.12, headPitch:0.48, headY:0.40, neckX:2.05, frontLeg:0, hindLeg:0, tailSpeed:1.3, eyeOpen:1, tongue:1.15,
+             text:'Charlie is looking up with his big grin, just like his sofa photo.' },
+    nap:   { hipsPitch:0, hipsY:0.80, dogY:-0.10, headPitch:-0.55, headY:0.04, neckX:2.08, frontLeg:1.30, hindLeg:-1.10, tailSpeed:0.04, eyeOpen:0.12, tongue:0.1,
+             text:'Charlie is having a nap, head down and eyes closed.' }
+  };
+  var params = ['hipsPitch','hipsY','dogY','headPitch','headY','neckX','frontLeg','hindLeg','tailSpeed','eyeOpen','tongue'];
+  var initialPose = new URLSearchParams(location.search).get('pose');
+  if(!POSES[initialPose]) initialPose = 'stand';
+  var target = Object.assign({}, POSES[initialPose]);
+  var current = Object.assign({}, POSES[initialPose]);
+  var spinOn = !reduced && new URLSearchParams(location.search).get('spin') !== '0';
+  var wagOn = true;
+  var yaw = 0.72, elev = 0.34, radius = 5.6;
+  var dragging = false, lastX = 0, lastY = 0;
+  var inView = false, started = false;
+  var THREE = null, renderer = null, scene = null, camera = null;
+  var hipsGroup = null, bodyGroup = null, neckGroup = null, tailGroup = null, tongueMesh = null, dogGroup3d = null;
+  var frontLegs = [], hindLegs = [], eyeGroups = [], earGroups = [];
+
+  spinBtn.setAttribute('aria-pressed', String(spinOn));
+  function markPose(name){
+    poseBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-pose') === name)); });
+    statusEl.textContent = POSES[name].text;
+  }
+  markPose(initialPose);
+
+  function setPose(name, instant){
+    target = Object.assign({}, POSES[name]);
+    if(instant || reduced) current = Object.assign({}, POSES[name]);
+    markPose(name);
+  }
+  poseBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-pose');
+      ensureStarted();
+      setPose(name, false);
+    });
+  });
+  spinBtn.addEventListener('click', function(){
+    spinOn = !spinOn;
+    spinBtn.setAttribute('aria-pressed', String(spinOn));
+    ensureStarted();
+  });
+  wagBtn.addEventListener('click', function(){
+    wagOn = !wagOn;
+    wagBtn.setAttribute('aria-pressed', String(wagOn));
+    ensureStarted();
+  });
+
+  function mat(color, rough){
+    return new THREE.MeshStandardMaterial({ color: color, roughness: rough === undefined ? 0.9 : rough, metalness: 0 });
+  }
+  function ball(material, sx, sy, sz, x, y, z, parent){
+    var m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), material);
+    m.scale.set(sx, sy, sz);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    parent.add(m);
+    return m;
+  }
+  function box(material, sx, sy, sz, x, y, z, parent){
+    var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), material);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  }
+
+  function buildDog(){
+    var white = mat(0xfffaf2), cream = mat(0xfff1dd), brown = mat(0x7a4a2e),
+        darkBrown = mat(0x5f3a26), noseMat = mat(0x33241d, 0.55),
+        pink = mat(0xd94f6a, 0.6), tongueMat = mat(0xe87a8a, 0.7),
+        blueEye = mat(0x7fb2d9, 0.35), pupilMat = mat(0x241a14, 0.35),
+        gold = mat(0xd9a441, 0.4);
+
+    var dog = new THREE.Group();
+    hipsGroup = new THREE.Group();
+    hipsGroup.position.set(-0.85, current.hipsY, 0);
+    dog.add(hipsGroup);
+
+    bodyGroup = new THREE.Group();
+    hipsGroup.add(bodyGroup);
+    ball(white, 1.35, 0.78, 0.72, 0.85, 0.05, 0, bodyGroup);
+    ball(brown, 1.08, 0.54, 0.62, 0.52, 0.30, 0, bodyGroup);
+    ball(cream, 0.55, 0.62, 0.60, 1.68, -0.16, 0, bodyGroup);
+
+    ball(cream, 0.40, 0.44, 0.44, 1.98, 0.16, 0, hipsGroup);
+    var collar = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 14, 32), pink);
+    collar.position.set(1.98, 0.18, 0);
+    collar.rotation.y = Math.PI / 2;
+    collar.castShadow = true;
+    hipsGroup.add(collar);
+    ball(gold, 0.09, 0.11, 0.05, 1.82, -0.28, 0, hipsGroup);
+
+    neckGroup = new THREE.Group();
+    neckGroup.position.set(current.neckX, current.headY, 0);
+    hipsGroup.add(neckGroup);
+    ball(white, 0.58, 0.52, 0.50, 0.32, 0.22, 0, neckGroup);
+    ball(brown, 0.52, 0.40, 0.46, 0.12, 0.44, 0, neckGroup);
+    ball(cream, 0.40, 0.30, 0.33, 0.78, 0.06, 0, neckGroup);
+    ball(noseMat, 0.16, 0.12, 0.17, 1.14, 0.16, 0, neckGroup);
+    tongueMesh = ball(tongueMat, 0.28, 0.07, 0.16, 0.98, -0.14, 0, neckGroup);
+    tongueMesh.rotation.z = -0.25;
+
+    [-1, 1].forEach(function(side){
+      var eye = new THREE.Group();
+      eye.position.set(0.70, 0.34, side * 0.30);
+      neckGroup.add(eye);
+      var iris = ball(blueEye, 0.10, 0.13, 0.06, 0.05, 0, side * 0.03, eye);
+      iris.rotation.y = side * 0.5;
+      ball(pupilMat, 0.055, 0.07, 0.04, 0.11, 0, side * 0.06, eye);
+      ball(white, 0.03, 0.03, 0.02, 0.14, 0.05, side * 0.08, eye);
+      eyeGroups.push(eye);
+      ball(darkBrown, 0.16, 0.05, 0.12, 0.58, 0.50, side * 0.27, neckGroup);
+
+      var ear = new THREE.Group();
+      ear.position.set(0.16, 0.60, side * 0.30);
+      neckGroup.add(ear);
+      var outer = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.60, 20), darkBrown);
+      outer.position.y = 0.26;
+      outer.castShadow = true;
+      ear.add(outer);
+      var inner = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 16), mat(0xe8a0a8, 0.7));
+      inner.position.set(0.07, 0.20, side * 0.13);
+      inner.rotation.x = side * 0.35;
+      ear.add(inner);
+      ear.rotation.x = side * -0.16;
+      ear.rotation.z = -0.10;
+      earGroups.push(ear);
+    });
+
+    [-1, 1].forEach(function(side){
+      var leg = new THREE.Group();
+      leg.position.set(1.55, -0.35, side * 0.42);
+      hipsGroup.add(leg);
+      var shin = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.84, 16), white);
+      shin.position.y = -0.42;
+      shin.castShadow = true;
+      leg.add(shin);
+      ball(cream, 0.23, 0.11, 0.16, 0.10, -0.84, 0, leg);
+      frontLegs.push(leg);
+    });
+
+    tailGroup = new THREE.Group();
+    tailGroup.position.set(-0.95, 0.38, 0);
+    hipsGroup.add(tailGroup);
+    ball(darkBrown, 0.16, 0.16, 0.15, 0, 0, 0, tailGroup);
+    var pts = [
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(-0.45, 0.20, 0),
+      new THREE.Vector3(-0.62, 0.58, 0),
+      new THREE.Vector3(-0.34, 0.84, 0),
+      new THREE.Vector3(0.10, 0.90, 0)
+    ];
+    var tail = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.145, 12, false), cream);
+    tail.castShadow = true;
+    tailGroup.add(tail);
+    ball(brown, 0.15, 0.15, 0.14, 0.12, 0.90, 0, tailGroup);
+
+    [-1, 1].forEach(function(side){
+      var hind = new THREE.Group();
+      hind.position.set(-0.95, 0.95, side * 0.48);
+      dog.add(hind);
+      ball(mat(0x8a6844), 0.34, 0.42, 0.24, -0.05, -0.28, side * 0.04, hind);
+      var shin2 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.66, 16), white);
+      shin2.position.set(0.08, -0.58, 0);
+      shin2.castShadow = true;
+      hind.add(shin2);
+      ball(cream, 0.24, 0.11, 0.16, 0.20, -0.90, 0, hind);
+      hindLegs.push(hind);
+    });
+    return dog;
+  }
+
+  function buildSofaFloor(){
+    var g = new THREE.Group();
+    var floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48), mat(0xecd8b4, 1));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.38;
+    floor.receiveShadow = true;
+    g.add(floor);
+
+    var sofaRed = mat(0x7a1e16, 1), sofaLight = mat(0x8c2b23, 1), sofaDark = mat(0x651a13, 1);
+    box(sofaRed, 4.8, 0.36, 3.0, 0, -0.18, 0, g);
+    [-1, 1].forEach(function(s){
+      box(sofaLight, 2.25, 0.18, 2.70, s * 1.15, 0.02, 0.05, g);
+      var back = box(sofaLight, 2.25, 1.15, 0.35, s * 1.15, 0.68, -1.28, g);
+      back.rotation.x = -0.12;
+      box(sofaDark, 0.45, 0.78, 2.90, s * 2.28, 0.32, 0, g);
+    });
+    return g;
+  }
+
+  function applyPose(t){
+    var k = reduced ? 1 : 0.09;
+    params.forEach(function(p){ current[p] += (target[p] - current[p]) * k; });
+    if(!hipsGroup) return;
+    if(dogGroup3d) dogGroup3d.position.y = current.dogY;
+    hipsGroup.rotation.z = current.hipsPitch;
+    hipsGroup.position.y = current.hipsY;
+    neckGroup.position.set(current.neckX, current.headY, 0);
+    var bob = reduced ? 0 : Math.sin(t * 1.7) * 0.03 * (1 - (1 - current.eyeOpen));
+    neckGroup.rotation.z = current.headPitch + bob;
+    frontLegs.forEach(function(l){ l.rotation.z = current.frontLeg; });
+    hindLegs.forEach(function(l){ l.rotation.z = current.hindLeg; });
+    var phase = t % 4.3;
+    var blink = (phase < 0.12 && current.eyeOpen > 0.5) ? 0.15 : 1;
+    eyeGroups.forEach(function(e){ e.scale.y = Math.max(0.08, current.eyeOpen * blink); });
+    if(tongueMesh) tongueMesh.scale.set(0.28 * current.tongue, 0.07, 0.16);
+  }
+
+  var clockStart = null;
+  function animate(now){
+    requestAnimationFrame(animate);
+    if(!renderer || !inView) return;
+    if(clockStart === null) clockStart = now;
+    var t = (now - clockStart) / 1000;
+    var dt = Math.min(0.05, renderer.info ? 1 / 60 : 1 / 60);
+    applyPose(t);
+    if(tailGroup){
+      var wagAmt = (wagOn && !reduced) ? 1 : 0;
+      tailGroup.rotation.y = Math.sin(t * 7 * current.tailSpeed) * 0.38 * wagAmt * Math.min(1, current.tailSpeed + 0.15);
+      tailGroup.rotation.z = Math.sin(t * 3.5 * current.tailSpeed) * 0.08 * wagAmt;
+    }
+    if(bodyGroup && !reduced){
+      var br = 1 + Math.sin(t * 2.2) * 0.022;
+      bodyGroup.scale.set(1, br, 1);
+    }
+    earGroups.forEach(function(ear, i){
+      var twitch = Math.pow(Math.max(0, Math.sin(t * 0.7 + i * 1.7)), 24) * 0.35;
+      ear.rotation.z = -0.10 - twitch;
+    });
+    if(spinOn && !dragging && !reduced) yaw += 0.0035;
+    var ce = Math.cos(elev), se = Math.sin(elev);
+    camera.position.set(
+      radius * Math.sin(yaw) * ce,
+      1.0 + radius * se,
+      radius * Math.cos(yaw) * ce
+    );
+    camera.lookAt(0, 1.0, 0);
+    renderer.render(scene, camera);
+  }
+
+  function fit(){
+    if(!renderer) return;
+    var w = stage.clientWidth || 900;
+    var h = renderer.domElement.clientHeight || 440;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  function ensureStarted(){
+    if(started) return;
+    started = true;
+    start();
+  }
+
+  function loadThree(){
+    return new Promise(function(resolve, reject){
+      if(window.THREE){ resolve(window.THREE); return; }
+      var s = document.createElement('script');
+      s.src = './assets/vendor/three.min.js';
+      s.onload = function(){ resolve(window.THREE); };
+      s.onerror = function(){ reject(new Error('three load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function start(){
+    loadThree().then(function(mod){
+      THREE = mod;
+      if(!window.WebGLRenderingContext) throw new Error('no webgl');
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      var canvas = renderer.domElement;
+      canvas.setAttribute('tabindex', '0');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', '3D Charlie the husky standing on a red sofa. Drag to spin him, or use arrow keys. Pose buttons are below.');
+      stage.insertBefore(canvas, fallback);
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(38, 2, 0.1, 100);
+      scene.add(new THREE.HemisphereLight(0xfff4e0, 0xb08968, 0.55));
+      var key = new THREE.DirectionalLight(0xffffff, 1.15);
+      key.position.set(4, 6, 3);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.left = -5; key.shadow.camera.right = 5;
+      key.shadow.camera.top = 5; key.shadow.camera.bottom = -5;
+      scene.add(key);
+      var fill = new THREE.DirectionalLight(0xffe8cc, 0.25);
+      fill.position.set(-4, 2, -3);
+      scene.add(fill);
+
+      scene.add(buildSofaFloor());
+      dogGroup3d = buildDog();
+      dogGroup3d.position.y = current.dogY;
+      scene.add(dogGroup3d);
+      applyPose(0);
+
+      fit();
+      window.addEventListener('resize', fit);
+      if(window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+      requestAnimationFrame(animate);
+
+      canvas.addEventListener('pointerdown', function(e){
+        dragging = true;
+        lastX = e.clientX; lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', function(e){
+        if(!dragging) return;
+        yaw += (e.clientX - lastX) * 0.008;
+        elev = Math.min(1.15, Math.max(0.04, elev + (e.clientY - lastY) * 0.005));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      ['pointerup','pointercancel'].forEach(function(ev){
+        canvas.addEventListener(ev, function(){ dragging = false; });
+      });
+      canvas.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowLeft'){ yaw -= 0.15; e.preventDefault(); }
+        if(e.key === 'ArrowRight'){ yaw += 0.15; e.preventDefault(); }
+        if(e.key === 'ArrowUp'){ elev = Math.min(1.15, elev + 0.08); e.preventDefault(); }
+        if(e.key === 'ArrowDown'){ elev = Math.max(0.04, elev - 0.08); e.preventDefault(); }
+      });
+      canvas.addEventListener('wheel', function(e){
+        radius = Math.min(9, Math.max(3.6, radius + e.deltaY * 0.01));
+        e.preventDefault();
+      }, { passive: false });
+    }).catch(function(){
+      fallback.style.display = 'block';
+      if(hint) hint.style.display = 'none';
+    });
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      inView = en.isIntersecting;
+      if(en.isIntersecting) ensureStarted();
+    });
+  }, { threshold: 0.12 });
+  io.observe(stage);
 })();
 </script>
 </body>
